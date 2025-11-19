@@ -17,6 +17,13 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
             ParseLevelConfig();
         }
     }
+        // 当前关卡号
+    private int _curLevel = 1;
+    public int curLevel
+    {
+        get { return _curLevel; }
+        set { _curLevel = value; }
+    }
 
     private List<LevelData> _levelConfigs = new List<LevelData>();
     /// <summary> 关卡配置列表，每100关为一组 </summary>   
@@ -24,6 +31,73 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
     {
         get { return _levelConfigs; }
     }
+
+    /// <summary>
+    /// 当前关卡数据
+    /// </summary>
+    public LevelData curLevelConfig => GetCurLevelConfig();
+
+    private LevelData GetCurLevelConfig()
+    {
+        if (_levelConfigs == null || _levelConfigs.Count == 0)
+        {
+            Debug.LogError("关卡配置列表为空，请检查配置加载流程！");
+            return null; // 或返回默认关卡数据
+        }
+        if (_curLevel < 1 || _curLevel > _levelConfigs.Count)
+        {
+            Debug.LogError($"当前关卡号{_curLevel}无效，超出配置范围（1-{_levelConfigs.Count}）");
+            return null; // 或返回默认关卡数据
+        }
+
+        LevelData config =  _levelConfigs[_curLevel - 1]; 
+        FloorData[] floorDatas = config.mapData.floor;
+        var maxLength = config.col * config.row;
+
+        if (floorDatas.Length < maxLength)
+        {
+            FloorData[] newFloorDatas = new FloorData[maxLength];
+
+            // 先复制已有的地板数据
+            for (int i = 0; i < floorDatas.Length; i++)
+            {
+                newFloorDatas[i] = floorDatas[i];
+            }
+            // 创建位置索引字典，用于快速查找已存在的位置
+            HashSet<string> existingPositions = new HashSet<string>();
+            foreach (var floor in floorDatas)
+            {
+                existingPositions.Add($"{floor.pos.col}_{floor.pos.row}");
+            }
+            // 补充缺失的地板数据
+            int currentIndex = floorDatas.Length;
+            for (var i = 0; i < config.col; i++)
+            {
+                for (var j = 0; j < config.row; j++)
+                {
+                    string posKey = $"{i}_{j}";
+
+                    // 如果这个位置没有地板数据，就创建一个默认的
+                    if (!existingPositions.Contains(posKey))
+                    {
+                        FloorData defaultFloor = new FloorData
+                        {
+                            type = FloorType.FLOOR,  // 默认为普通地板类型(0)
+                            pos = new GridPos(i, j),
+                        };
+
+                        newFloorDatas[currentIndex] = defaultFloor;
+                        currentIndex++;
+                    }
+                }
+            }
+
+            // 更新配置中的地板数据
+            config.mapData.floor = newFloorDatas;
+        }
+        return config;
+    }
+
 
     private void ParseLevelConfig()
     {

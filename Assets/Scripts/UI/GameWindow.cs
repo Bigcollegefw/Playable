@@ -17,7 +17,7 @@ public class GameWindow : BaseUI
                                       // 数据都是直接从DatabaseManager取的
         base.start(uiData);
         
-        //LevelData levelData = DataBaseManager.Instance.curLevelConfig;
+        LevelData levelData = DataBaseManager.Instance.curLevelConfig;
 
     }
 }
