@@ -2,7 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TouchNode : MonoBehaviour
+public enum Direction
+{
+    None,   // 无方向状态
+    Up,
+    Down,
+    Left,
+    Right
+}
+
+public class TouchNode : CustomUIComponent
 {
     // Start is called before the first frame update
     void Start()

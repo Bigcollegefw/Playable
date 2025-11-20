@@ -6,6 +6,7 @@ using UnityEngine;
 
 public partial class DataBaseManager : SingletonData<DataBaseManager>
 {
+    // 解析成json字串
     private string _levelJson;
     public string levelJson
     {
@@ -25,6 +26,7 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
         set { _curLevel = value; }
     }
 
+    // 数据读取出来存到这个配置表中
     private List<LevelData> _levelConfigs = new List<LevelData>();
     /// <summary> 关卡配置列表，每100关为一组 </summary>   
     public List<LevelData> levelConfigs

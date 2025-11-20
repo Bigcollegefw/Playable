@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class GameWindow : BaseUI
 {
-    // public MapNode mapNode;
+    public MapNode mapNode;
 
     // public TouchNode touchNode;
 
@@ -19,5 +19,6 @@ public class GameWindow : BaseUI
         
         LevelData levelData = DataBaseManager.Instance.curLevelConfig;
 
+        
     }
 }

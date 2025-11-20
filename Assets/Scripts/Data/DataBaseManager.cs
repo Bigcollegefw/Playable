@@ -17,6 +17,8 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
         {
             this.loadOver = false;
             this.levelJson = "level.json".loadResourceByAssetBundle<TextAsset>()?.text;
+            // 这里原来需要协程等待，现在不需要
+            this.loadOver = true;
         }
 }
 
