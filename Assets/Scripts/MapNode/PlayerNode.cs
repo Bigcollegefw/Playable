@@ -38,6 +38,7 @@ public class PlayerNode : MonoBehaviour
 
     void Update()
     {
+        SetPlayerLayer();
         HandleMovement();
     }
 
@@ -55,6 +56,25 @@ public class PlayerNode : MonoBehaviour
             playerSpine.AnimationState.SetAnimation(0, "Idle_Front", true);
             moveDirection = Direction.None;
             spineParentObj.transform.localScale = new Vector3(1, 1, 1);
+        }
+    }
+
+    /// <summary>
+    /// 根据 y 轴坐标设置玩家所在的层级
+    /// </summary>
+    private void SetPlayerLayer()
+    {
+        float posY = rectTransform.anchoredPosition.y - 125f / 2f + 1f;
+        int row = mainData.GetRowFromY(posY);
+        if (row == rowIndex) return;
+        if (row != -1)
+        {
+            Transform floorTransform = mainData.playerLayerList[$"PlayerLayer{row}"];
+            if (floorTransform != null)
+            {
+                rowIndex = row;
+                rectTransform.SetParent(floorTransform, false); // 保留世界坐标系不变，变动本地坐标系
+            }
         }
     }
 
@@ -170,7 +190,7 @@ public class PlayerNode : MonoBehaviour
 
 
     /// <summary>
-    /// TODO播放拾取特效
+    /// 播放拾取特效
     /// </summary>
     /// <param name="isSuccess"></param>
     public void PlayPickUpEffect(bool isSuccess, Action onComplete = null)
@@ -180,19 +200,27 @@ public class PlayerNode : MonoBehaviour
             GameObject effectObj = Instantiate(pickupEffectPrefab, mainData.effectLayer.transform);
             effectObj.transform.localPosition = rectTransform.anchoredPosition;
 
-            // PickUpEffect pickUpEffect = effectObj.GetComponent<PickUpEffect>();
-            // if (pickUpEffect != null)
-            // {
-            //     if (isSuccess)
-            //     {
-            //         pickUpEffect.PlaySuccessEffect(onComplete);
-            //     }
-            //     else
-            //     {
-            //         pickUpEffect.PlayFailEffect(onComplete);
-            //     }
-            // }
+            PickUpEffect pickUpEffect = effectObj.GetComponent<PickUpEffect>();
+            if (pickUpEffect != null)
+            {
+                if (isSuccess)
+                {
+                    pickUpEffect.PlaySuccessEffect(onComplete);
+                }
+                else
+                {
+                    pickUpEffect.PlayFailEffect(onComplete);
+                }
+            }
         }
+    }
+
+    /// <summary>
+    /// 游戏失败特效
+    /// </summary>
+    public void PlayFailEffect()
+    {
+        PlayPickUpEffect(false, () => { if (this != null) this.gameObject.setActiveByCheck(false); });
     }
 
 

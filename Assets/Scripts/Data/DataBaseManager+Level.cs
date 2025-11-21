@@ -26,6 +26,14 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
         set { _curLevel = value; }
     }
 
+        // 最大关卡号
+    private int _levelIdLimit;
+    public int levelIdLimit
+    {
+        get { return _levelIdLimit; }
+        set { _levelIdLimit = value; }
+    }
+
     // 数据读取出来存到这个配置表中
     private List<LevelData> _levelConfigs = new List<LevelData>();
     /// <summary> 关卡配置列表，每100关为一组 </summary>   
@@ -126,6 +134,7 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
                             }
                         }
                     }
+                    levelIdLimit = _levelConfigs.Count;
                     Debug.Log($"成功加载 {_levelConfigs.Count} 个关卡");                  
                 }
                 else

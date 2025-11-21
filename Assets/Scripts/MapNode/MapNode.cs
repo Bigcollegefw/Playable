@@ -5,6 +5,7 @@ using UnityEngine;
 public partial class MapNode : CustomUIComponent
 {
     private MainData mainData => MainData.Instance;
+    private MainNode mainNode => MainNode.Instance;
     public TouchNode touchNode;
     [Header("层级节点")]
     [SerializeField] private GameObject floorLayer; // 地面层

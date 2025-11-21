@@ -175,6 +175,7 @@ public partial class MapNode : CustomUIComponent
             mainData.gameResult = GameResult.win;
             // TODO
             Debug.LogWarning("Game Win"); 
+            mainNode.gameWindow.JumpNextLevel(false);
             return;
         }
 
@@ -265,4 +266,6 @@ public partial class MapNode : CustomUIComponent
             p.ShowUnLock();
         }
     }
+
+
 }

@@ -15,6 +15,10 @@ public class MainNode
         this.mainData = new MainData();
     }
 
+    public void update(float dt)
+    {
+
+    }
 
     public void ShowGameWindow()
     {

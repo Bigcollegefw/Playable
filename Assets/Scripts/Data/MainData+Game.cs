@@ -62,6 +62,36 @@ public partial class MainData
         this.hasStepLimit = dataBaseMgr.curLevelConfig.stepLimit != 0;
     }
 
+    public void stopGameData()
+    {
+        
+    }
+
+    public void UpdateTime(float dt)
+    {
+        if (this.gameResult != GameResult.common)
+        {
+            return; // 游戏结束就停止更新时间了。
+        }
+
+        // 倒计时减少
+        countdownTime -= dt;
+
+        // 确保倒计时不会变成负数
+        if (countdownTime <= 0)
+        {
+            countdownTime = 0;
+            if (this.gameResult == GameResult.common)
+            {
+                // 时间结束失败
+                this.gameResult = GameResult.fail;
+                MainNode.Instance.gameWindow.touchNode.enableTouchEvents = false;
+                Debug.LogWarning("Game Fail");
+            }
+        }
+    }
+
+
     private bool _playerDead;
     /// <summary>玩家是否死亡或将死</summary>
     public bool playerDead
@@ -162,6 +192,24 @@ public partial class MainData
         set { _maxPlayerLevel = value; }
     }
 
+    /// <summary>
+    /// 根据 y 轴坐标判断处于第几个 row
+    /// </summary>
+    /// <param name="posY">y 轴坐标</param>
+    /// <returns>对应的 row 值，如果超出范围返回 -1</returns>
+    public int GetRowFromY(float posY)
+    {
+        float gridWidth = 125f;
+        int levelRow = dataBaseMgr.curLevelConfig.row;
+
+        float totalHeight = levelRow * gridWidth;
+        float startY = totalHeight / 2f - gridWidth / 2f;
+
+        // 计算 row：row = (startY - posY) / gridWidth
+        int row = Mathf.RoundToInt((startY - posY) / gridWidth);
+
+        return row;
+    }
 
     /// <summary>
     /// 通过格子坐标转为实际坐标
