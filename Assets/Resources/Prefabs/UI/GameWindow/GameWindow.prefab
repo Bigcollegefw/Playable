@@ -2955,14 +2955,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unused: 0
-  touchNode: {fileID: 0}
+  touchNode: {fileID: 4022713869556614319}
   floorLayer: {fileID: 6833424746203100417}
   effectLayer: {fileID: 2054042543705308136}
   arrowNode: {fileID: 0}
-  playerPrefab: {fileID: 0}
+  playerPrefab: {fileID: 6409627073220017322, guid: 078fe0f02f42c1d4da6798e588f27bf0, type: 3}
   floorPrefab: {fileID: 8687756251547651593, guid: b70a71975d837e24894e1d539f852329, type: 3}
-  obstaclePrefab: {fileID: 0}
-  pointPrefab: {fileID: 0}
+  obstaclePrefab: {fileID: -7318321370093480535, guid: b609371a361f7494592ea3b897bccfcf, type: 3}
+  pointPrefab: {fileID: 1187435841825045971, guid: 9d8054084de569e4685b8735b0b1f048, type: 3}
 --- !u!1 &2983590538853470874
 GameObject:
   m_ObjectHideFlags: 0
@@ -5444,6 +5444,7 @@ GameObject:
   - component: {fileID: 9042891471995133517}
   - component: {fileID: 7417249174184615134}
   - component: {fileID: 5700827274783094733}
+  - component: {fileID: 4022713869556614319}
   m_Layer: 5
   m_Name: TouchNode
   m_TagString: Untagged
@@ -5508,6 +5509,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4022713869556614319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5255686316405044227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e70ffe8d47d08c438bed8ff0f612293, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  unused: 0
+  mapNode: {fileID: 9213495720139014001}
 --- !u!1 &5283347905514697020
 GameObject:
   m_ObjectHideFlags: 0

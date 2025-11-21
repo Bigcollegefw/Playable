@@ -21,7 +21,7 @@ public partial class MainData
     /// <summary>所有点位集合</summary>
     public Dictionary<PointNode, GridPos> pointNodes = new();
     /// <summary>所有还未收集点位集合</summary>
-    // public Dictionary<PointNode, GridPos> unCollectedPointNodes = new();
+    public Dictionary<PointNode, GridPos> unCollectedPointNodes = new();
 
 
 
@@ -52,7 +52,13 @@ public partial class MainData
 
     }
 
-
+    private bool _playerDead;
+    /// <summary>玩家是否死亡或将死</summary>
+    public bool playerDead
+    {
+        get { return _playerDead; }
+        set { _playerDead = value; }
+    }
     private PointLevel _playerLevel;
     /// <summary>玩家等级</summary>
     public PointLevel playerLevel
@@ -109,6 +115,19 @@ public partial class MainData
         get { return _targetGrid; }
         set { _targetGrid = value; }
     }
+    // 是否有步数限制
+    public bool hasStepLimit;
+    private int _remainStep;
+    /// <summary>剩余步数</summary>
+    public int remainStep
+    {
+        get { return _remainStep; }
+        set
+        {
+            _remainStep = value;
+        }
+    }
+
 
 
     /// <summary>
@@ -146,6 +165,37 @@ public partial class MainData
     public FloorNode GetFloorNodeAtGrid(int col, int row)
     {
         foreach (var kvp in floorNodes)
+        {
+            if (kvp.Value.col == col && kvp.Value.row == row)
+            {
+                return kvp.Key;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 根据位置获取ObstacleNode
+    /// </summary>
+    public ObstacleNode GetObstacleNodeAtGrid(int col, int row)
+    {
+        foreach (var kvp in obstacleNodes)
+        {
+            if (kvp.Value.col == col && kvp.Value.row == row)
+            {
+                return kvp.Key;
+            }
+        }
+
+        return null;
+    }
+    
+    /// <summary>
+    /// 根据位置获取还没收集的PointNode
+    /// </summary>
+    public PointNode GetUnCollectPointNodeAtGrid(int col, int row)
+    {
+        foreach (var kvp in unCollectedPointNodes)
         {
             if (kvp.Value.col == col && kvp.Value.row == row)
             {

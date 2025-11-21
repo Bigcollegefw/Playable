@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Spine.Unity;
 using UnityEngine;
 
 public class PlayerNode : MonoBehaviour
@@ -10,12 +11,14 @@ public class PlayerNode : MonoBehaviour
     private MainNode mainNode => MainNode.Instance;
     private MainData mainData => MainData.Instance;
     private DataBaseManager dataIns => DataBaseManager.Instance;
+    public SkeletonGraphic playerSpine;
     public GameObject spineParentObj;
-
     private GameObject floorLayer;
-
     public List<GameObject> arrowObjs;
     public GameObject pickupEffectPrefab;
+
+    [HideInInspector]
+    public Direction moveDirection = Direction.None;
 
     /// <summary>
     /// 玩家层级索引，用于设置玩家的层级
@@ -37,6 +40,24 @@ public class PlayerNode : MonoBehaviour
     {
         HandleMovement();
     }
+
+    public void OnInitPlayer(int rowIndex,GameObject floorLayer)
+    {
+        this.rowIndex = rowIndex;
+        this.floorLayer = floorLayer;
+        
+        string spineName = $"Player_White_SkeletonData.asset";
+        if (spineName == "_SkeletonData.asset")
+            spineName = "Player_White_SkeletonData.asset";
+        playerSpine.skeletonDataAsset = CacheManager.Instance.loadResourceByAssetBundle<SkeletonDataAsset>(spineName);
+        if (playerSpine.AnimationState != null)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Idle_Front", true);
+            moveDirection = Direction.None;
+            spineParentObj.transform.localScale = new Vector3(1, 1, 1);
+        }
+    }
+
 
     // 处理移动逻辑
     private void HandleMovement()
@@ -87,7 +108,92 @@ public class PlayerNode : MonoBehaviour
         Debug.Log($"玩家位置已更新到: ({mainData.targetGrid.col}, {mainData.targetGrid.row})");
         // mainNode.gameWindow.mapNode.CheckGameResult();
 
-        // SetIdleAnimation();
+        SetIdleAnimation();
         onMoveEnd?.Invoke();
     }
+
+    public void StartMovement(Direction direction)
+    {
+        // AudioManager.Instance.PlaySound(AudiosType.Sound_CoreGame_Move, true, AudioPriority.High);
+        mainData.isMoving = true;
+        moveDirection = direction;
+        //通过 AnimationState 提供了对动画播放全生命周期的控制，是 Spine 动画在 Unity 中交互逻辑的核心入口。
+        if (playerSpine.AnimationState == null) return;
+        if (direction == Direction.Up)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Walk_Back", true);
+        }
+        else if (direction == Direction.Down)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Walk_Front", true);
+        }
+        else if (direction == Direction.Left)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Walk_Front", true);
+            spineParentObj.transform.localScale = new Vector3(1, 1, 1);
+        }
+        else if (direction == Direction.Right)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Walk_Front", true);
+            spineParentObj.transform.localScale = new Vector3(-1, 1, 1);
+        }
+    }
+
+    /// <summary>
+    /// 设置待机动画
+    /// </summary>
+    private void SetIdleAnimation()
+    {
+        if (playerSpine.AnimationState == null) return;
+        if (moveDirection == Direction.Up)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Idle_Back", true);
+        }
+        else if (moveDirection == Direction.Down)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Idle_Front", true);
+        }
+        else if (moveDirection == Direction.Left)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Idle_Front", true);
+        }
+        else if (moveDirection == Direction.Right)
+        {
+            playerSpine.AnimationState.SetAnimation(0, "Idle_Front", true);
+        }
+        else if (moveDirection == Direction.None)
+        {
+            spineParentObj.transform.localScale = new Vector3(1, 1, 1);
+            playerSpine.AnimationState.SetAnimation(0, "Idle_Front", true);
+        }
+    }
+
+
+    /// <summary>
+    /// TODO播放拾取特效
+    /// </summary>
+    /// <param name="isSuccess"></param>
+    public void PlayPickUpEffect(bool isSuccess, Action onComplete = null)
+    {
+        if (pickupEffectPrefab != null)
+        {
+            GameObject effectObj = Instantiate(pickupEffectPrefab, mainData.effectLayer.transform);
+            effectObj.transform.localPosition = rectTransform.anchoredPosition;
+
+            // PickUpEffect pickUpEffect = effectObj.GetComponent<PickUpEffect>();
+            // if (pickUpEffect != null)
+            // {
+            //     if (isSuccess)
+            //     {
+            //         pickUpEffect.PlaySuccessEffect(onComplete);
+            //     }
+            //     else
+            //     {
+            //         pickUpEffect.PlayFailEffect(onComplete);
+            //     }
+            // }
+        }
+    }
+
+
 }

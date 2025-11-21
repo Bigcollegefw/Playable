@@ -87,7 +87,7 @@ public class GameCtrl : MonoBehaviour
         }
         this.loadingDelay = 0.01f;
         this.totalLoadingCount = this._loadingObjectList.Count;
-        Debug.Log("加载出来了几个" + totalLoadingCount);
+        Debug.Log("加载出来了" + totalLoadingCount + "个需要加载的东西");
     }
 
     void updateLoading(float dt)

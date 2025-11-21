@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MapNode : CustomUIComponent
+public partial class MapNode : CustomUIComponent
 {
     private MainData mainData => MainData.Instance;
     public TouchNode touchNode;
@@ -69,9 +69,9 @@ public class MapNode : CustomUIComponent
     {
         var curLevelConfig = DataBaseManager.Instance.curLevelConfig;
         this.CreateFloorChildren(curLevelConfig);
-        // this.CreatePlayer(curLevelConfig);
-        // this.CreateObstacleChildren(curLevelConfig);
-        // this.CreatePointChildren(curLevelConfig);
+        this.CreatePlayer(curLevelConfig);
+        this.CreateObstacleChildren(curLevelConfig);
+        this.CreatePointChildren(curLevelConfig);
     }
 
     // 创建地板
@@ -79,7 +79,7 @@ public class MapNode : CustomUIComponent
     {
         foreach (var floorData in levelData.mapData.floor)
         {
-            int floorCol = floorData.pos.col;
+            int floorCol = floorData.pos.col; // 列
             int floorRow = floorData.pos.row;
             Vector2 position = mainData.GetVector2(floorCol, floorRow);
             
@@ -98,6 +98,83 @@ public class MapNode : CustomUIComponent
             }
             // 每一行中的节点设置不同的层级顺序
             floorNode.transform.SetSiblingIndex(floorCol); // 索引为 0 表示排在最前面（最先渲染）
+        }
+    }
+
+    // 创建障碍物
+    public void CreateObstacleChildren(LevelData levelData)
+    {
+        if (levelData.mapData == null || levelData.mapData.obstacle == null) return;
+
+        foreach (var obstacleData in levelData.mapData.obstacle)
+        {
+            int obsCol = obstacleData.pos.col;
+            int obsRow = obstacleData.pos.row;
+
+            Vector2 position = mainData.GetVector2(obsCol, obsRow);
+
+            Transform parent = mainData.obstacleLayerList[$"ObLayer{obsRow}"];
+
+            ObstacleNode obstacleNode = CacheManager.Instance.popCompent<ObstacleNode>(typeof(ObstacleNode).toString(), obstaclePrefab, parent);
+            mainData.obstacleNodes.Add(obstacleNode, new GridPos(obsCol, obsRow));
+            obstacleNode.InitObstacleNode(obstacleData.type);
+
+            RectTransform rt = obstacleNode.GetComponent<RectTransform>();
+            if (rt != null)
+            {
+                rt.anchoredPosition = position;
+            }
+            obstacleNode.transform.SetSiblingIndex(obsCol);
+        }
+    }
+
+    public void CreatePlayer(LevelData levelData)
+    {
+        int pCol = levelData.startPos.col;
+        int pRow = levelData.startPos.row;
+
+
+        Vector2 position = mainData.GetVector2(pCol, pRow);
+        Transform parent = mainData.playerLayerList[$"PlayerLayer{pRow}"];
+        mainData.player = CacheManager.Instance.popCompent<PlayerNode>(typeof(PlayerNode).toString(), playerPrefab, parent);
+        mainData.playerGrid = new GridPos(pCol, pRow);
+        RectTransform rt = mainData.player.GetComponent<RectTransform>();
+        if (rt != null)
+        {
+            rt.anchoredPosition = position;
+        }
+        mainData.player.OnInitPlayer(pRow, this.floorLayer);
+    }
+
+    // 创建点位节点
+    public void CreatePointChildren(LevelData levelData)
+    {
+        if (levelData.mapData == null || levelData.mapData.point == null) return;
+        // eg:4个 等级为1的点位，还有各自的pos数据
+        for (var s = 0; s < levelData.mapData.point.Length; s++)
+        {
+            PointData pointData = levelData.mapData.point[s];
+            if (pointData.pos == null || pointData.pos.Length == 0) continue;
+
+            // 这里的for是为了许多占好几个格子的大点位设置的
+            for (int i = 0; i < pointData.pos.Length; i++)
+            {
+                int pointCol = pointData.pos[i].col;
+                int pointRow = pointData.pos[i].row;
+                Vector2 position = mainData.GetVector2(pointCol, pointRow);
+                Transform parent = mainData.obstacleLayerList[$"ObLayer{pointRow}"];
+                PointNode pointNode = CacheManager.Instance.popCompent<PointNode>(typeof(PointNode).toString(), pointPrefab, parent);
+                mainData.unCollectedPointNodes.Add(pointNode, new GridPos(pointCol, pointRow));
+                mainData.pointNodes.Add(pointNode, new GridPos(pointCol, pointRow));
+                pointNode.InitPointNode(pointData.level, s);
+
+                RectTransform rt = pointNode.GetComponent<RectTransform>();
+                if (rt != null)
+                {
+                    rt.anchoredPosition = position;
+                }
+                pointNode.transform.SetSiblingIndex(pointCol + 10);
+            }
         }
     }
 
@@ -139,4 +216,7 @@ public class MapNode : CustomUIComponent
         }
         mainData.pointNodes.Clear();
     }
+
+
+
 }
