@@ -22,6 +22,17 @@ public partial class MapNode : CustomUIComponent
         this.InitMap();
     }
 
+    public override void stopComponent()
+    {
+        base.stopComponent();
+        this.RecycleMapChildren();
+
+        mainData.mapNode = null;
+        mainData.floorLayer = null;
+        mainData.touchNode = null;
+        mainData.effectLayer = null;
+    }
+
     public void InitMap()
     {
         mainData.mapNode = this;

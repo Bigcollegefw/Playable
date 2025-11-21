@@ -23,6 +23,11 @@ public class PointNode : MonoBehaviour
     [HideInInspector]
     public int commonId;
 
+    public PointLevel GetPointType()
+    {
+        return pointType;
+    }
+
     /// <summary>
     /// 触碰是否会死亡
     /// </summary>
@@ -62,5 +67,34 @@ public class PointNode : MonoBehaviour
         {
             pointSkeleton.playAnimation("Idle_Fragment_Lock", true);
         }
+    }
+
+    /// <summary>
+    /// 收集点位
+    /// </summary>
+    public void Collect()
+    {
+        this.gameObject.setCanvasShow(false);
+        isCollected = true;
+        // 收集点位后，从未收集点位集合中移除
+        mainData.unCollectedPointNodes.Remove(this);
+    }
+
+    /// <summary>
+    /// 解锁
+    /// </summary>
+    public void ShowUnLock()
+    {
+        if (this.pointType == PointLevel.A) return;
+        if (this.pointType != mainData.playerLevel) return;
+        if (isUnLock) return;
+        if (isCollected) return;
+
+        isUnLock = true;
+        pointSkeleton.playAnimation("Switch_UnLock", false, 1,
+        () =>
+        {
+            pointSkeleton.playAnimation("Idle_Fragment_UnLock", true);
+        });
     }
 }

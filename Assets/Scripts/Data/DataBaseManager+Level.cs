@@ -365,4 +365,24 @@ public partial class DataBaseManager : SingletonData<DataBaseManager>
 
 
     #endregion
+
+    /// <summary>
+    /// 获取本关卡玩家等级上限
+    /// </summary>
+    /// <returns></returns>
+    public PointLevel GetMaxPlayerLevel()
+    {
+        var list = this.curLevelConfig.mapData.point;
+        var max = PointLevel.A;
+        for (var i = 0; i < list.Length; i++)
+        {
+            if (list[i].level >= max)
+            {
+                max = list[i].level;
+            }
+        }
+        return max;
+    }
+
+
 }

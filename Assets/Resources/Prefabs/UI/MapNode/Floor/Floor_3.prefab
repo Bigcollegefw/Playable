@@ -282,6 +282,11 @@ MonoBehaviour:
   floorType: 0
   parentFloorNode: {fileID: 0}
   parentTransform: {fileID: 0}
+  BgList:
+  - {fileID: 927440845236396372}
+  - {fileID: 4193724141429740001}
+  - {fileID: 437213864639974147}
+  - {fileID: 7812186303670629461}
 --- !u!1 &7119240935939432954
 GameObject:
   m_ObjectHideFlags: 0

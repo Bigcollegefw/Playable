@@ -152,4 +152,117 @@ public partial class MapNode : CustomUIComponent
 
         mainData.player.StartMovement(direction);
     }
+
+    // <summary>
+    /// 停下来之后检查游戏的结果
+    /// </summary>
+    public void CheckGameResult()
+    {
+
+        if (mainData.playerDead)
+        {
+            // 玩家死亡
+            mainData.gameResult = GameResult.fail;
+            // TODO
+            Debug.LogWarning("Game Fail"); 
+            return;
+        }
+
+        this.CheckPlayerLevel();
+
+        if (mainData.arriveEnd)
+        {
+            mainData.gameResult = GameResult.win;
+            // TODO
+            Debug.LogWarning("Game Win"); 
+            return;
+        }
+
+        // 如果有步数限制，检查步数和时间
+        if (mainData.hasStepLimit)
+        {
+            if (mainData.remainStep > 0 && mainData.countdownTime > 0)
+            {
+                touchNode.enableTouchEvents = true;
+            }
+            else
+            {
+                // 时间或步数耗尽
+                mainData.gameResult = GameResult.fail;
+                Debug.LogWarning("Game Fail"); 
+                return;
+            }
+        }else
+        {
+            if (mainData.countdownTime > 0)
+            {
+                touchNode.enableTouchEvents = true;
+            }
+            else
+            {
+                // 时间或步数耗尽
+                mainData.gameResult = GameResult.fail;
+                Debug.LogWarning("Game Fail"); 
+                return;
+            }
+        }
+    }
+
+
+    public void CheckPlayerLevel()
+    {
+        // 若玩家当前位置的点位等级和玩家相同
+        int curCol = mainData.playerGrid.col;
+        int curRow = mainData.playerGrid.row;
+
+        PointNode curPoint = mainData.GetUnCollectPointNodeAtGrid(curCol, curRow);
+        PointLevel currentLevelInt = mainData.playerLevel;
+        if (curPoint != null && curPoint.GetPointType() == currentLevelInt)
+        {
+            int commonId = curPoint.commonId;
+            List<PointNode> list = new List<PointNode>();
+            foreach (var p in mainData.unCollectedPointNodes.Keys)
+            {
+                // 标识id相同，是同一组(组合型点位)，同时消除
+                if (p.commonId == commonId)
+                {
+                    list.Add(p);
+                }
+            }
+            foreach (var c in list)
+            {
+                c.Collect();
+            }
+            mainData.player.PlayPickUpEffect(true);
+        }
+
+        // 若还有与玩家当前等级相同的点位，则不升级
+        bool hasSameLevelPoint = false;
+        foreach (var kvp in mainData.unCollectedPointNodes)
+        {
+            PointNode pointNode = kvp.Key;
+            if (pointNode != null && pointNode.GetPointType() == currentLevelInt)
+            {
+                hasSameLevelPoint = true;
+                break;
+            }
+        }
+
+        // 没有同级点位，且未达到上限，则升级
+        if (!hasSameLevelPoint && mainData.playerLevel < mainData.maxPlayerLevel)
+        {
+            mainData.playerLevel = (PointLevel)(mainData.playerLevel.toInt() + 1);
+        }
+
+        if (mainData.unCollectedPointNodes.Count == 0)
+        {
+            mainData.arriveEnd = true;
+        }
+
+        // 解锁下一层级
+        foreach (var p in mainData.unCollectedPointNodes.Keys)
+        {
+            p.ShowUnLock();
+        }
+    }
 }

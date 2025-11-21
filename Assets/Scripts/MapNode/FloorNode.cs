@@ -76,6 +76,15 @@ public class FloorNode : CustomUIComponent
     {
         int count = floorSprites.Count;
 
+        if (floorType != FloorType.EDGE && floorType != FloorType.FLOOR)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                floorSprites[i].setActiveByCheck(false);
+            }
+            return;
+        }
+
         int random = new System.Random().Next(0, count);
 
         for (int i = 0; i < count; i++)

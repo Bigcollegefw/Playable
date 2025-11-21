@@ -49,7 +49,17 @@ public partial class MainData
 
     public void InitGameData()
     {
-
+        this.gameResult = GameResult.common;
+        this.countdownTime = dataBaseMgr.curLevelConfig.timeLimit;
+        this.remainStep = dataBaseMgr.curLevelConfig.stepLimit;
+        this.playerLevel = dataBaseMgr.curLevelConfig.playerLevel;
+        this.maxPlayerLevel = dataBaseMgr.GetMaxPlayerLevel();
+        this.playerGrid = new GridPos(0, 0);
+        this.targetGrid = this.playerGrid;
+        this.isMoving = false;
+        this.playerDead = false;
+        this.arriveEnd = false;
+        this.hasStepLimit = dataBaseMgr.curLevelConfig.stepLimit != 0;
     }
 
     private bool _playerDead;
@@ -127,7 +137,30 @@ public partial class MainData
             _remainStep = value;
         }
     }
-
+    private float _countdownTime;
+    /// <summary>倒计时时间</summary>
+    public float countdownTime
+    {
+        get { return _countdownTime; }
+        set
+        {
+            _countdownTime = value;
+        }
+    }
+    // 玩家是否到达终点或将到达终点,收集完最后一个点位
+    private bool _arriveEnd;
+    public bool arriveEnd
+    {
+        get { return _arriveEnd; }
+        set { _arriveEnd = value; }
+    }
+    /// <summary>最大玩家等级</summary>
+    private PointLevel _maxPlayerLevel;
+    public PointLevel maxPlayerLevel
+    {
+        get { return _maxPlayerLevel; }
+        set { _maxPlayerLevel = value; }
+    }
 
 
     /// <summary>

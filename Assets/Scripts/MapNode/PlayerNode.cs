@@ -106,7 +106,7 @@ public class PlayerNode : MonoBehaviour
         // 更新玩家位置到目标格子位置
         mainData.playerGrid = mainData.targetGrid;
         Debug.Log($"玩家位置已更新到: ({mainData.targetGrid.col}, {mainData.targetGrid.row})");
-        // mainNode.gameWindow.mapNode.CheckGameResult();
+        mainNode.gameWindow.mapNode.CheckGameResult();
 
         SetIdleAnimation();
         onMoveEnd?.Invoke();
