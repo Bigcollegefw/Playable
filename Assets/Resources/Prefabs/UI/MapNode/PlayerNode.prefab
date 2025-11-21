@@ -577,7 +577,7 @@ MonoBehaviour:
   playerSpine: {fileID: 4585829250709462464}
   spineParentObj: {fileID: 6831968190625927535}
   arrowObjs: []
-  pickupEffectPrefab: {fileID: 0}
+  pickupEffectPrefab: {fileID: 6019839883581739757, guid: 3d5a292151bb149408211c3f2d8f4e5a, type: 3}
   moveDirection: 0
   rectTransform: {fileID: 0}
 --- !u!1 &6831968190625927535

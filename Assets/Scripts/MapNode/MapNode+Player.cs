@@ -165,6 +165,7 @@ public partial class MapNode : CustomUIComponent
             mainData.gameResult = GameResult.fail;
             // TODO
             Debug.LogWarning("Game Fail"); 
+            mainData.player.PlayFailEffect();
             return;
         }
 
@@ -191,6 +192,7 @@ public partial class MapNode : CustomUIComponent
                 // 时间或步数耗尽
                 mainData.gameResult = GameResult.fail;
                 Debug.LogWarning("Game Fail"); 
+                mainData.player.PlayFailEffect();
                 return;
             }
         }else
@@ -203,7 +205,8 @@ public partial class MapNode : CustomUIComponent
             {
                 // 时间或步数耗尽
                 mainData.gameResult = GameResult.fail;
-                Debug.LogWarning("Game Fail"); 
+                Debug.LogWarning("Game Fail");
+                mainData.player.PlayFailEffect(); 
                 return;
             }
         }
