@@ -48,8 +48,6 @@ public class PlayerNode : MonoBehaviour
         this.floorLayer = floorLayer;
         
         string spineName = $"Player_White_SkeletonData.asset";
-        if (spineName == "_SkeletonData.asset")
-            spineName = "Player_White_SkeletonData.asset";
         playerSpine.skeletonDataAsset = CacheManager.Instance.loadResourceByAssetBundle<SkeletonDataAsset>(spineName);
         if (playerSpine.AnimationState != null)
         {
@@ -120,7 +118,7 @@ public class PlayerNode : MonoBehaviour
 
     public void moveEnd()
     {
-        // AudioManager.Instance.StopLoopSoundAfterCurrentCycle(AudiosType.Sound_CoreGame_Move);
+        AudioManager.Instance.StopLoopSoundAfterCurrentCycle(AudiosType.Sound_CoreGame_Move);
         Debug.Log("玩家移动结束");
         mainData.isMoving = false;
         // 更新玩家位置到目标格子位置
@@ -134,7 +132,7 @@ public class PlayerNode : MonoBehaviour
 
     public void StartMovement(Direction direction)
     {
-        // AudioManager.Instance.PlaySound(AudiosType.Sound_CoreGame_Move, true, AudioPriority.High);
+        AudioManager.Instance.PlaySound(AudiosType.Sound_CoreGame_Move, true, AudioPriority.High);
         mainData.isMoving = true;
         moveDirection = direction;
         //通过 AnimationState 提供了对动画播放全生命周期的控制，是 Spine 动画在 Unity 中交互逻辑的核心入口。

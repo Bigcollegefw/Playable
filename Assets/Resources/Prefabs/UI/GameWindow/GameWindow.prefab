@@ -1496,8 +1496,13 @@ MonoBehaviour:
   unused: 0
   countdownText: {fileID: 2686022609413057940}
   stepCountText: {fileID: 2127739742854459185}
-  chapterNodeList: []
-  ImageFillBridge: {fileID: 0}
+  chapterNodeList:
+  - {fileID: 7927276613237477739}
+  - {fileID: 8368035944214202527}
+  - {fileID: 2549431280082979548}
+  - {fileID: 4918800856926251479}
+  - {fileID: 8435417688540993060}
+  ImageFillBridge: {fileID: 9197966016758942045}
 --- !u!1 &1349164174368068035
 GameObject:
   m_ObjectHideFlags: 0

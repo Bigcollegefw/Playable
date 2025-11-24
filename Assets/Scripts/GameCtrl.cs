@@ -72,6 +72,7 @@ public class GameCtrl : MonoBehaviour
             this.baseState += 1;
         }
         UIManager.Instance.update(Time.deltaTime);
+        AudioManager.Instance.update(Time.deltaTime);
     }
 
     void runLoading()

@@ -161,10 +161,12 @@ public partial class MapNode : CustomUIComponent
 
         if (mainData.playerDead)
         {
+            AudioManager.Instance.PlaySound(AudiosType.Sound_CoreGame_Death_Drop, false, AudioPriority.High);
             // 玩家死亡
             mainData.gameResult = GameResult.fail;
             // TODO
             Debug.LogWarning("Game Fail"); 
+            Debug.LogWarning("跳转下载");
             mainData.player.PlayFailEffect();
             return;
         }
@@ -176,7 +178,7 @@ public partial class MapNode : CustomUIComponent
             mainData.gameResult = GameResult.win;
             // TODO
             Debug.LogWarning("Game Win"); 
-            Debug.LogWarning("挑战下载");
+            Debug.LogWarning("跳转下载");
             mainNode.gameWindow.JumpNextLevel(false);
             return;
         }
@@ -239,6 +241,7 @@ public partial class MapNode : CustomUIComponent
                 c.Collect();
             }
             mainData.player.PlayPickUpEffect(true);
+            AudioManager.Instance.PlaySound(AudiosType.Sound_CoreGame_Collect, false, AudioPriority.High); // 新增拾取音效
         }
 
         // 若还有与玩家当前等级相同的点位，则不升级

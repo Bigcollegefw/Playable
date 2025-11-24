@@ -89,7 +89,7 @@ public class PointNode : MonoBehaviour
         if (this.pointType != mainData.playerLevel) return;
         if (isUnLock) return;
         if (isCollected) return;
-
+        AudioManager.Instance.PlaySound(AudiosType.Sound_CoreGame_Unlock, false, AudioPriority.High);
         isUnLock = true;
         pointSkeleton.playAnimation("Switch_UnLock", false, 1,
         () =>
