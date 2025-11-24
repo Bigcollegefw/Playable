@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using CustomJson;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public partial class CacheManager 
 {
@@ -64,9 +65,36 @@ public partial class CacheManager
         IEnumerator load(string module, Action<AssetBundle> callBack)
         {
             var path = Path.Combine(Application.streamingAssetsPath, "mods",  "native", "assetsBundles", module); 
-            var bundleLoadRequest = AssetBundle.LoadFromFileAsync(path); //返回一个 AssetBundleCreateRequest 对象
-            yield return bundleLoadRequest; //AssetBundleCreateRequest 继承自 AsyncOperation，可以被 yield return 识别
-            var myLoadedAssetBundle = bundleLoadRequest.assetBundle;
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                // WebGL requires forward slashes for URLs
+                path = path.Replace("\\", "/");
+            }
+            
+            AssetBundle myLoadedAssetBundle = null;
+
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                using (UnityWebRequest uwr = UnityWebRequestAssetBundle.GetAssetBundle(path))
+                {
+                    yield return uwr.SendWebRequest();
+
+                    if (uwr.result != UnityWebRequest.Result.Success)
+                    {
+                        Debug.LogError($"Failed to load AssetBundle {module}: {uwr.error}");
+                        callBack?.Invoke(null);
+                        yield break;
+                    }
+                    myLoadedAssetBundle = DownloadHandlerAssetBundle.GetContent(uwr);
+                }
+            }
+            else
+            {
+                var bundleLoadRequest = AssetBundle.LoadFromFileAsync(path); 
+                yield return bundleLoadRequest; 
+                myLoadedAssetBundle = bundleLoadRequest.assetBundle;
+            }
+
             if (myLoadedAssetBundle == null)
             {
                 Debug.Log("Failed to load AssetBundle!");
