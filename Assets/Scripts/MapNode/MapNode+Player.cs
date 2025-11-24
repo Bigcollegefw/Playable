@@ -176,6 +176,7 @@ public partial class MapNode : CustomUIComponent
             mainData.gameResult = GameResult.win;
             // TODO
             Debug.LogWarning("Game Win"); 
+            Debug.LogWarning("挑战下载");
             mainNode.gameWindow.JumpNextLevel(false);
             return;
         }
