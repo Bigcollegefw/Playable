@@ -28,11 +28,28 @@ public class TopArea : CustomUIComponent
         {
             this.stepCountText.gameObject.setActiveByCheck(false);
         }
-
+        int chapterIndex = GetChapterIndex();
         for (int i = 0; i < chapterNodeList.Count; i++)
         {
+            Image imgPass = chapterNodeList[i].GetComponent<Transform>().Find("imgPass").gameObject.GetComponent<Image>();
+            Image imgUnPass = chapterNodeList[i].GetComponent<Transform>().Find("imgUnPass").gameObject.GetComponent<Image>();
+            Image imgCurrent = chapterNodeList[i].GetComponent<Transform>().Find("imgCurrent").gameObject.GetComponent<Image>();
             Text txt = chapterNodeList[i].GetComponent<Transform>().Find("Text").gameObject.GetComponent<Text>();
             txt.text = (i+1).ToString();
+            if (i == chapterIndex - 1)
+            {
+                imgCurrent.gameObject.setActiveByCheck(true);
+            }
+            else if (i < chapterIndex - 1)
+            {
+                imgCurrent.gameObject.setActiveByCheck(false);
+                imgUnPass.gameObject.setActiveByCheck(false);
+            }
+            else
+            {
+                imgCurrent.gameObject.setActiveByCheck(false);
+                imgUnPass.gameObject.setActiveByCheck(true);
+            }
         }
 
 
